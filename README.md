@@ -296,6 +296,6 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 ### Updating the website theme from the bot
 
-Comment `/showcase theme update` on your **Showcase commands** issue. The bot regenerates `index.html` with the automatic UI loader, keeping `contributions.json` and `README.md` unchanged. The website then loads new compatible UI releases automatically. A UI source push must first finish the `core-ui` npm publishing workflow; the command does not publish UI source.
+Comment `/showcase theme update` on your **Showcase commands** issue. The bot regenerates a standalone `index.html`, keeping `contributions.json` and `README.md` unchanged. The page includes its styles, icons, fonts, and sketch animation, so it does not load the React UI package or depend on a CDN. Run this command after updating the CLI to apply the latest design.
 
 Existing bot installations should run `npx --prefer-online opensource-showcase@latest setup-bot` once after this CLI release to update the workflow and command instructions. You can also run `npx --prefer-online opensource-showcase@latest update-theme` inside a local `.opensource` checkout.

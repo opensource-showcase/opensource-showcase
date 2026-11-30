@@ -21,7 +21,7 @@ describe('theme update command', () => {
     vi.mocked(readFile).mockResolvedValue(JSON.stringify(data));
     await issueCommand('/showcase theme update');
     expect(writeFile).toHaveBeenCalledTimes(1);
-    expect(writeFile).toHaveBeenCalledWith('index.html', expect.stringContaining('data.jsdelivr.com/v1/package/resolve/npm/opensource-showcase-ui@1'), 'utf-8');
+    expect(writeFile).toHaveBeenCalledWith('index.html', expect.stringContaining('<section aria-labelledby="contributions">'), 'utf-8');
     expect(data.updated_at).toBe('2026-11-17T00:00:00Z');
   });
 

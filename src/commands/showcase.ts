@@ -223,7 +223,7 @@ export async function refreshContributionsCommand(): Promise<void> {
 export async function updateThemeCommand(): Promise<void> {
   const data = await loadLocalContributions();
   await writeFile(INDEX_FILE, generateSite(data), 'utf-8');
-  logger.success('Website theme loader updated. The page loads the current compatible UI release automatically.');
+  logger.success('Standalone contributions page updated.');
 }
 
 export function parseShowcaseCommand(body: string): ParsedCommand {
@@ -407,7 +407,7 @@ Use comments on this issue to update your open source showcase.
 | \`/showcase add <pr-url>\` | Adds one merged public pull request to \`contributions.json\`, then regenerates \`README.md\` and \`index.html\`. |
 | \`showcase add <pr-url>\` | Same as above, without the slash. |
 | \`/showcase remove <pr-url>\` | Removes that pull request from your showcase and regenerates the files. |
-| \`/showcase theme update\` | Updates the website theme loader without changing contributions or re-fetching PR data. |
+| \`/showcase theme update\` | Regenerates the standalone HTML page without changing contributions or re-fetching PR data. |
 | \`/showcase refresh\` | Re-fetches metadata for pull requests already in your showcase: title, description, stars, language, additions, deletions, files changed, reviewers, and merge data. It does not discover or add new PRs. |
 
 ## Examples
