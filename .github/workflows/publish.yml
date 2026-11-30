@@ -25,6 +25,12 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Synchronize release branch and tags
+        run: |
+          git fetch origin main --tags
+          git checkout main
+          git merge --ff-only origin/main
+
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
@@ -61,7 +67,10 @@ jobs:
           NEXT_VERSION=$(node --input-type=commonjs -e '
             const local = require("./package.json").version;
             const published = JSON.parse(process.env.PUBLISHED_VERSIONS);
-            const versions = [local, ...[].concat(published)]
+            const tagged = require("node:child_process")
+              .execFileSync("git", ["tag", "--list"], { encoding: "utf8" })
+              .split(/\r?\n/).map(tag => tag.replace(/^v/, ""));
+            const versions = [local, ...[].concat(published), ...tagged]
               .filter(v => /^\d+\.\d+\.\d+$/.test(v))
               .map(v => v.split(".").map(Number))
               .sort((a, b) => b[0] - a[0] || b[1] - a[1] || b[2] - a[2]);
